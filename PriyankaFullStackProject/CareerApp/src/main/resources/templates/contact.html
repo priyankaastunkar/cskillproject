@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Contact Us | Skill to Career</title>
+
+    <!-- HEADER KEPT SAME -->
+    <header>
+        <h1>Skill to Career</h1>
+        <nav>
+            <a href="about">ABOUT</a>
+            <a href="contact">CONTACT</a>
+        </nav>
+    </header>
+
+    <style>
+
+        /* IMPORT FONTS */
+        @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Poppins:wght@300;400;500&display=swap');
+
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+        }
+
+        body{
+            font-family:'Poppins',sans-serif;
+            background:#f6f1f4;
+            overflow-x:hidden;
+        }
+
+        /* HEADER */
+        header{
+            background:#ffffff;
+            padding:25px 80px;
+            display:flex;
+            justify-content:space-between;
+            align-items:center;
+            position:fixed;
+            width:100%;
+            top:0;
+            z-index:2000;
+            box-shadow:0 4px 20px rgba(0,0,0,0.08);
+        }
+
+        header h1{
+            font-family:'Playfair Display',serif;
+            font-size:26px;
+            color:#6d1e2b;
+            letter-spacing:2px;
+        }
+
+        nav a{
+            text-decoration:none;
+            margin-left:40px;
+            color:#6d1e2b;
+            font-weight:600;
+            font-size:14px;
+            position:relative;
+            font-family:'Poppins', sans-serif;
+        }
+
+        nav a::after{
+            content:"";
+            position:absolute;
+            height:2px;
+            width:0;
+            left:0;
+            bottom:-5px;
+            background:#6d1e2b;
+            transition:0.3s;
+        }
+
+        nav a:hover::after{
+            width:100%;
+        }
+
+        /* HERO SECTION */
+        .hero{
+            margin-top:90px;
+            height:280px;
+            display:flex;
+            align-items:center;
+            justify-content:center;
+            text-align:center;
+            background:
+            linear-gradient(rgba(109,30,43,0.75), rgba(109,30,43,0.75)),
+            url("https://images.unsplash.com/photo-1522202176988-66273c2fd55f");
+            background-size:cover;
+            background-position:center;
+            color:white;
+        }
+
+        .hero h2{
+            font-family:'Playfair Display',serif;
+            font-size:42px;
+            letter-spacing:1px;
+        }
+
+        /* Layout Wrapper */
+        .wrapper{
+            width:85%;
+            margin:80px auto;
+            display:grid;
+            grid-template-columns:1fr 1.3fr;
+            gap:60px;
+            animation:fadeUp 0.8s ease;
+        }
+
+        /* Info Cards */
+        .info{
+            display:flex;
+            flex-direction:column;
+            gap:30px;
+        }
+
+        .info div{
+            background:white;
+            padding:35px 30px;
+            border-radius:25px;
+            box-shadow:0 15px 35px rgba(0,0,0,0.1);
+            font-size:16px;
+            transition:all 0.4s ease;
+        }
+
+        .info div:hover{
+            transform:translateY(-8px);
+            box-shadow:0 25px 45px rgba(0,0,0,0.18);
+        }
+
+        .info strong{
+            color:#6d1e2b;
+            font-size:18px;
+        }
+
+        /* Contact Form */
+        .form{
+            background:white;
+            padding:50px;
+            border-radius:35px;
+            box-shadow:0 25px 55px rgba(0,0,0,0.15);
+        }
+
+        .form h2{
+            margin-top:0;
+            margin-bottom:30px;
+            color:#6d1e2b;
+            font-size:28px;
+            font-family:'Playfair Display',serif;
+        }
+
+        /* Inputs */
+        input, textarea{
+            width:100%;
+            padding:16px 20px;
+            margin-bottom:22px;
+            border-radius:30px;
+            border:1px solid #ddd;
+            font-size:15px;
+            outline:none;
+            transition:0.3s ease;
+        }
+
+        input:focus,
+        textarea:focus{
+            border-color:#6d1e2b;
+            box-shadow:0 8px 20px rgba(109,30,43,0.2);
+        }
+
+        /* Button */
+        button{
+            background:#6d1e2b;
+            color:white;
+            border:none;
+            padding:16px 50px;
+            border-radius:40px;
+            cursor:pointer;
+            font-size:16px;
+            transition:all 0.3s ease;
+            box-shadow:0 12px 25px rgba(0,0,0,0.2);
+        }
+
+        button:hover{
+            background:#9e3a4c;
+            transform:translateY(-3px);
+        }
+
+        /* BACK BUTTON (SCOPED FIX) */
+        .back-btn{
+            display:inline-block;
+            margin:60px auto;
+            padding:15px 45px;
+            background:#6d1e2b;
+            color:white;
+            text-decoration:none;
+            border-radius:40px;
+            font-size:16px;
+            transition:0.3s ease;
+        }
+
+        .back-btn:hover{
+            background:#9e3a4c;
+        }
+
+        /* Animation */
+        @keyframes fadeUp{
+            from{
+                opacity:0;
+                transform:translateY(40px);
+            }
+            to{
+                opacity:1;
+                transform:translateY(0);
+            }
+        }
+
+        @media(max-width:900px){
+            .wrapper{
+                grid-template-columns:1fr;
+                gap:40px;
+            }
+            .hero h2{
+                font-size:30px;
+            }
+        }
+
+    </style>
+</head>
+
+<body>
+
+<div class="hero">
+    <h2>Contact Us</h2>
+</div>
+
+<div class="wrapper">
+
+    <div class="info">
+        <div><strong>Location</strong><br>Pune, India</div>
+        <div><strong>Email</strong><br>support@skilltocareer.com</div>
+        <div><strong>Phone</strong><br>+91 98765 43210</div>
+    </div>
+
+    <div class="form">
+        <h2>Send a Message</h2>
+        <input type="text" placeholder="Your Name">
+        <input type="email" placeholder="Your Email">
+        <textarea rows="5" placeholder="Your Message"></textarea>
+        <button>Send Message</button>
+    </div>
+
+</div>
+
+<div style="text-align:center">
+    <a href="home" class="back-btn">← Back to Home</a>
+</div>
+
+</body>
+</html>

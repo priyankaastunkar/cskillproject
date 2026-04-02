@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.w3.org/1999/xhtml">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+    <header>
+        <h1>Skill to Career</h1>
+
+    </header>
+    <style>
+
+        /* ===== PURPLE + INDIGO ADMIN THEME ===== */
+
+        body{
+            margin:0;
+            min-height:100vh;
+            font-family:"Segoe UI",sans-serif;
+            background:linear-gradient(-45deg,#312E81,#4C1D95,#7C3AED,#5B21B6);
+            background-size:400% 400%;
+            animation:gradientMove 12s ease infinite;
+            display:flex;
+            flex-direction:column;
+            justify-content:center;
+            align-items:center;
+            text-align:center;
+            overflow:hidden;
+            position:relative;
+        }
+
+        /* Animated Background */
+        @keyframes gradientMove{
+            0%{background-position:0% 50%;}
+            50%{background-position:100% 50%;}
+            100%{background-position:0% 50%;}
+        }
+
+        /* Floating Glow Circles */
+        body::before,
+        body::after{
+            content:"";
+            position:absolute;
+            border-radius:50%;
+            background:rgba(255,255,255,0.08);
+            animation:float 8s ease-in-out infinite;
+        }
+
+        body::before{
+            width:260px;
+            height:260px;
+            top:-70px;
+            left:-70px;
+        }
+
+        body::after{
+            width:220px;
+            height:220px;
+            bottom:-60px;
+            right:-60px;
+            animation-delay:3s;
+        }
+
+        @keyframes float{
+            0%,100%{transform:translateY(0);}
+            50%{transform:translateY(20px);}
+        }
+
+        /* Header */
+        header{
+            position:absolute;
+            top:0;
+            width:100%;
+            padding:18px 40px;
+            background:rgba(49,46,129,0.5);
+            backdrop-filter:blur(10px);
+            color:white;
+        }
+
+        header h1{
+            margin:0;
+            font-size:22px;
+        }
+
+        /* Message Card */
+        h3{
+            background:rgba(255,255,255,0.15);
+            backdrop-filter:blur(15px);
+            padding:35px 50px;
+            border-radius:30px;
+            font-size:22px;
+            color:white;
+            box-shadow:0 25px 50px rgba(0,0,0,0.35);
+            animation:fadeScale 0.7s ease, glowPulse 2.5s infinite alternate;
+            max-width:600px;
+        }
+
+        /* Entry Animation */
+        @keyframes fadeScale{
+            from{
+                opacity:0;
+                transform:scale(0.9);
+            }
+            to{
+                opacity:1;
+                transform:scale(1);
+            }
+        }
+
+        /* Subtle Success Glow Animation */
+        @keyframes glowPulse{
+            from{
+                box-shadow:0 0 25px rgba(124,58,237,0.4);
+            }
+            to{
+                box-shadow:0 0 45px rgba(124,58,237,0.8);
+            }
+        }
+
+        /* Back Button */
+        a{
+            margin-top:40px;
+            padding:14px 45px;
+            background:linear-gradient(135deg,#7C3AED,#5B21B6);
+            color:white;
+            text-decoration:none;
+            border-radius:35px;
+            font-size:15px;
+            letter-spacing:0.5px;
+            box-shadow:0 12px 25px rgba(124,58,237,0.4);
+            transition:0.3s ease;
+        }
+
+        a:hover{
+            transform:translateY(-4px);
+            box-shadow:0 18px 40px rgba(124,58,237,0.7);
+        }
+
+        /* Responsive */
+        @media(max-width:500px){
+            h3{
+                font-size:18px;
+                padding:25px;
+            }
+        }
+
+    </style>
+</head>
+<body>
+<h3 th:text="${msg}"></h3>
+<a href="/admin/dashboard">Back to Dashboard</a>
+</body>
+</html>

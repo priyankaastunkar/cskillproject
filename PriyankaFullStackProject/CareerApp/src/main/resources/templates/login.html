@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.w3.org/1999/xhtml">
+<head>
+    <meta charset="UTF-8">
+    <title>Login | Skill to Career</title>
+
+    <header>
+        <h1>Skill to Career</h1>
+
+        <nav>
+            <a href="about">ABOUT</a>
+            <a href="contact">CONTACT</a>
+        </nav>
+    </header>
+
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Poppins:wght@300;400;500&display=swap');
+
+        body{
+            margin:0;
+            height:100vh;
+            font-family:'Poppins',sans-serif;
+            background:
+                linear-gradient(rgba(246,241,244,0.92), rgba(246,241,244,0.95)),
+                url("https://images.unsplash.com/photo-1523240795612-9a054b0db644");
+            background-size:cover;
+            background-position:center;
+            display:flex;
+            justify-content:center;
+            align-items:center;
+            padding-top:100px;
+        }
+
+        header{
+            background:#ffffff;
+            padding:22px 80px;
+            display:flex;
+            justify-content:space-between;
+            align-items:center;
+            position:fixed;
+            width:100%;
+            top:0;
+            z-index:1000;
+            box-shadow:0 4px 20px rgba(0,0,0,0.08);
+        }
+
+        header h1{
+            font-family:'Playfair Display',serif;
+            font-size:26px;
+            color:#6d1e2b;
+            letter-spacing:2px;
+        }
+
+        nav a{
+            text-decoration:none;
+            margin-left:40px;
+            color:#6d1e2b;
+            font-weight:500;
+            font-size:14px;
+            position:relative;
+        }
+
+        nav a::after{
+            content:"";
+            position:absolute;
+            height:2px;
+            width:0;
+            left:0;
+            bottom:-5px;
+            background:#6d1e2b;
+            transition:0.3s;
+        }
+
+        nav a:hover::after{
+            width:100%;
+        }
+
+        /* MAIN CONTAINER */
+        .login-container{
+            display:flex;
+            width:900px;
+            background:white;
+            border-radius:40px;
+            overflow:hidden;
+            box-shadow:0 30px 70px rgba(0,0,0,0.15);
+            animation:fadeUp 0.8s ease;
+        }
+
+        /* LEFT SIDE FORM */
+        .form-section{
+            flex:1;
+            padding:60px;
+        }
+
+        .form-section h2{
+            font-family:'Playfair Display',serif;
+            color:#6d1e2b;
+            margin-bottom:30px;
+        }
+
+        input[type="text"]{
+            width:100%;
+            padding:15px 20px;
+            margin-top:8px;
+            border-radius:35px;
+            border:1px solid #e3d6dc;
+            font-size:15px;
+            outline:none;
+            transition:0.3s ease;
+            background:#faf6f8;
+        }
+
+        input:focus{
+            border-color:#6d1e2b;
+            box-shadow:0 8px 20px rgba(109,30,43,0.2);
+        }
+
+        button{
+            width:100%;
+            margin-top:30px;
+            padding:15px;
+            background:#6d1e2b;
+            border:none;
+            border-radius:35px;
+            color:white;
+            font-size:16px;
+            cursor:pointer;
+            letter-spacing:0.5px;
+            box-shadow:0 15px 35px rgba(109,30,43,0.3);
+            transition:0.3s ease;
+        }
+
+        button:hover{
+            background:#9e3a4c;
+            transform:translateY(-3px);
+        }
+
+        /* RIGHT SIDE IMAGE */
+        .image-section{
+            flex:1;
+            background:#f6e9ed;
+            display:flex;
+            justify-content:center;
+            align-items:center;
+            position:relative;
+        }
+
+        .image-section img{
+            width:320px;
+            animation:float 3s ease-in-out infinite;
+        }
+
+        /* FLOAT ANIMATION */
+        @keyframes float{
+            0%{ transform:translateY(0px); }
+            50%{ transform:translateY(-15px); }
+            100%{ transform:translateY(0px); }
+        }
+
+        @keyframes fadeUp{
+            from{
+                opacity:0;
+                transform:translateY(40px);
+            }
+            to{
+                opacity:1;
+                transform:translateY(0);
+            }
+        }
+
+        p{
+            margin-top:20px;
+            text-align:center;
+            font-size:14px;
+        }
+
+        @media(max-width:900px){
+            .login-container{
+                flex-direction:column;
+                width:90%;
+            }
+            .image-section{
+                display:none;
+            }
+        }
+    </style>
+
+</head>
+
+<body>
+
+<div class="login-container">
+
+    <div class="form-section">
+        <h2>Welcome Back!</h2>
+
+        <form th:action="@{/login}" method="post">
+            Name:
+            <input type="text" name="name" required><br><br>
+
+            Mobile:
+            <input type="text" name="mobile" required><br><br>
+
+            <button type="submit">Login</button>
+        </form>
+
+        <p th:text="${error}" style="color:red;"></p>
+    </div>
+
+    <div class="image-section">
+        <!-- Girl with Laptop Illustration -->
+        <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f" alt="Student studying on laptop">
+</div>
+
+</body>
+</html>

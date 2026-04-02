@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+    <meta charset="UTF-8">
+    <title>Admin Dashboard</title>
+    <header>
+        <h1>Skill to Career</h1>
+        <nav>
+            <a href="about">ABOUT</a>
+            <a href="contact">CONTACT</a>
+
+        </nav>
+    </header>
+
+
+    <style>
+
+        /* ===== PURPLE + INDIGO ADMIN THEME ===== */
+
+        body {
+            margin: 0;
+            padding: 120px 40px 40px 40px;
+            font-family: "Segoe UI", sans-serif;
+            background: linear-gradient(-45deg, #312E81, #4C1D95, #7C3AED, #5B21B6);
+            background-size: 400% 400%;
+            animation: gradientMove 12s ease infinite;
+            color: white;
+        }
+
+        /* Animated Background */
+        @keyframes gradientMove {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* Header */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            background: rgba(49,46,129,0.6);
+            backdrop-filter: blur(10px);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 18px 40px;
+            z-index: 1000;
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 22px;
+        }
+
+        header nav a {
+            color: white;
+            text-decoration: none;
+            margin-left: 20px;
+            font-size: 14px;
+            transition: 0.3s;
+        }
+
+        header nav a:hover {
+            color: #E0E7FF;
+        }
+
+        /* Page Title */
+        h2 {
+            font-size: 34px;
+            margin-bottom: 20px;
+            animation: fadeSlide 1s ease;
+        }
+
+        @keyframes fadeSlide {
+            from { opacity: 0; transform: translateY(-20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Top Buttons */
+        a {
+            text-decoration: none;
+            font-weight: 500;
+            padding: 10px 18px;
+            border-radius: 25px;
+            transition: 0.3s ease;
+        }
+
+        /* Logout & Add Skill */
+        a[th\\:href*="logout"],
+        a[th\\:href*="addSkill"],
+        a[th\\:href*="home"] {
+            background: linear-gradient(135deg, #7C3AED, #5B21B6);
+            color: white;
+            box-shadow: 0 8px 20px rgba(124,58,237,0.4);
+        }
+
+        a[th\\:href*="logout"]:hover,
+        a[th\\:href*="addSkill"]:hover,
+        a[th\\:href*="home"]:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 30px rgba(124,58,237,0.6);
+        }
+
+        /* Search Box */
+        #searchBox {
+            padding: 12px 18px;
+            width: 300px;
+            border-radius: 30px;
+            border: none;
+            outline: none;
+            font-size: 15px;
+            margin-top: 10px;
+            box-shadow: 0 6px 20px rgba(0,0,0,0.2);
+            transition: 0.3s;
+        }
+
+        #searchBox:focus {
+            box-shadow: 0 0 0 3px rgba(124,58,237,0.6);
+        }
+
+        /* Table Styling */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+            background: rgba(255,255,255,0.1);
+            backdrop-filter: blur(12px);
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 20px 45px rgba(0,0,0,0.3);
+            animation: fadeUp 0.8s ease;
+        }
+
+        /* Table Header */
+        thead {
+            background: linear-gradient(135deg, #7C3AED, #5B21B6);
+        }
+
+        th {
+            padding: 16px;
+            text-align: left;
+            font-size: 14px;
+        }
+
+        /* Table Body */
+        td {
+            padding: 14px;
+            font-size: 13px;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+
+        /* Zebra Effect */
+        tbody tr:nth-child(even) {
+            background: rgba(255,255,255,0.05);
+        }
+
+        /* Hover Effect */
+        tbody tr:hover {
+            background: rgba(124,58,237,0.2);
+            transition: 0.3s;
+        }
+
+        /* Delete Button */
+        a[href*="delete"] {
+            background: #DC2626;
+            color: white;
+            padding: 8px 14px;
+            border-radius: 20px;
+            font-size: 12px;
+        }
+
+        a[href*="delete"]:hover {
+            background: #991B1B;
+        }
+
+        /* Mail Button */
+        a[href*="mail-form"] {
+            background: #2563EB;
+            color: white;
+            padding: 8px 14px;
+            border-radius: 20px;
+            font-size: 12px;
+        }
+
+        a[href*="mail-form"]:hover {
+            background: #1E40AF;
+        }
+
+        /* Entry Animation */
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(40px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Responsive */
+        @media (max-width: 900px) {
+            body {
+                padding: 120px 15px 20px 15px;
+            }
+
+            table {
+                font-size: 12px;
+            }
+
+            #searchBox {
+                width: 100%;
+            }
+        }
+
+    </style>
+
+    <h2>Admin Dashboard</h2>
+<a th:href="@{/admin/logout}">Logout</a>
+<a th:href="@{/admin/addSkill}">Add new skills </a>
+
+<br><br>
+
+<input type="text" id="searchBox" placeholder="Live search..." style="padding:8px; width:250px;">
+
+<br><br>
+
+<table border="1" cellpadding="10">
+    <thead>
+    <tr>
+        <th>Name</th>
+        <th>Mobile No</th>
+        <th>Email</th>
+        <th>Qualification</th>
+        <th>Skills</th>
+        <th>Interest</th>
+        <th>Marks</th>
+        <th>Percentage</th>
+        <th>Delete</th>
+        <th>Email Approval</th>
+    </tr>
+    </thead>
+
+    <tbody id="studentTable">
+    <tr th:each="s : ${student}">
+        <td th:text="${s.name}"></td>
+        <td th:text="${s.mobile}"></td>
+        <td th:text="${s.email}"></td>
+        <td th:text="${s.qualification}"></td>
+        <td th:text="${s.skills}"></td>
+        <td th:text="${s.interest}"></td>
+        <td th:text="${s.marks}"></td>
+        <td th:text="${s.percentage}"></td>
+
+        <td>
+            <a th:href="@{'/admin/delete/' + ${s.mobile}}"
+               onclick="return confirm('Are you sure?')">Delete</a>
+        </td>
+
+        <td>
+            <a th:href="@{'/admin/mail-form/' + ${s.email}}">
+                Approve by Mail
+            </a>
+        </td>
+    </tr>
+    </tbody>
+</table>
+<a th:href="@{/home}">back to home </a>
+
+</body>
+</html>

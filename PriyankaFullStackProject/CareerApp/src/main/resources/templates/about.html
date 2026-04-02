@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>About Us | Skill to Career</title>
+
+    <style>
+
+        @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600&family=Poppins:wght@300;400;500&display=swap');
+
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+        }
+
+        body{
+            font-family:'Poppins',sans-serif;
+            background:#f6f1f4;
+        }
+
+        /* HEADER */
+        header{
+            background:#ffffff;
+            padding:60px 40px;
+            text-align:center;
+            box-shadow:0 4px 20px rgba(0,0,0,0.08);
+        }
+
+        header h1{
+            font-family:'Playfair Display',serif;
+            font-size:42px;
+            color:#6d1e2b;
+            letter-spacing:2px;
+        }
+
+        /* MAIN SECTION */
+        .section{
+            width:80%;
+            margin:70px auto;
+            background:white;
+            padding:60px;
+            border-radius:30px;
+            box-shadow:0 25px 60px rgba(0,0,0,0.12);
+            animation:fadeUp 1s ease;
+        }
+
+        .section h2{
+            font-family:'Playfair Display',serif;
+            color:#6d1e2b;
+            font-size:30px;
+            margin-bottom:25px;
+            position:relative;
+        }
+
+        .section h2::after{
+            content:"";
+            width:80px;
+            height:4px;
+            background:#9e3a4c;
+            display:block;
+            margin-top:8px;
+            border-radius:10px;
+        }
+
+        .section p{
+            color:#555;
+            line-height:1.9;
+            font-size:16px;
+        }
+
+        /* STEPS */
+        .steps{
+            display:flex;
+            justify-content:space-between;
+            margin-top:60px;
+            gap:20px;
+        }
+
+        .step{
+            width:23%;
+            background:#fff;
+            padding:35px 25px;
+            border-radius:25px;
+            text-align:center;
+            box-shadow:0 12px 30px rgba(0,0,0,0.08);
+            transition:all 0.4s ease;
+            cursor:pointer;
+        }
+
+        .step img{
+            width:70px;
+            height:70px;
+            border-radius:50%;
+            margin-bottom:15px;
+            object-fit:cover;
+            border:3px solid #6d1e2b;
+        }
+
+        .step:hover{
+            transform:translateY(-12px);
+            background:#6d1e2b;
+            color:white;
+            box-shadow:0 20px 40px rgba(0,0,0,0.18);
+        }
+
+        .step h4{
+            color:#6d1e2b;
+            margin-bottom:15px;
+            font-size:20px;
+        }
+
+        .step:hover h4{
+            color:white;
+        }
+
+        .step:hover img{
+            border:3px solid white;
+        }
+
+        .step p{
+            font-size:14px;
+        }
+
+        a{
+            display:inline-block;
+            margin-top:50px;
+            padding:15px 45px;
+            background:#6d1e2b;
+            color:white;
+            text-decoration:none;
+            border-radius:40px;
+            font-size:15px;
+            letter-spacing:0.5px;
+            box-shadow:0 10px 25px rgba(0ուցիչ0,0,0,0.15);
+            transition:all 0.3s ease;
+        }
+
+        a:hover{
+            background:#9e3a4c;
+            transform:translateY(-5px);
+        }
+
+        @keyframes fadeUp{
+            from{ opacity:0; transform:translateY(40px); }
+            to{ opacity:1; transform:translateY(0); }
+        }
+
+        @media(max-width:900px){
+            .steps{
+                flex-direction:column;
+            }
+            .step{
+                width:100%;
+                margin-bottom:20px;
+            }
+            header h1{
+                font-size:34px;
+            }
+        }
+
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1>About Skill to Career</h1>
+</header>
+
+<div class="section">
+    <h2>Who We Are</h2>
+    <p>
+        Skill to Career is an AI-powered career guidance system designed to help students
+        identify suitable career paths based on skills, academic performance, and interests.
+    </p>
+
+    <div class="steps">
+
+        <div class="step">
+            <img src="https://images.unsplash.com/photo-1573496799515-eebbb63814f2">
+            <h4>Collect</h4>
+            <p>Student academic & skill data</p>
+        </div>
+
+        <div class="step">
+            <img src="https://images.unsplash.com/photo-1551836022-d5d88e9218df">
+            <h4>Analyze</h4>
+            <p>AI evaluates strengths</p>
+        </div>
+
+        <div class="step">
+            <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f">
+            <h4>Recommend</h4>
+            <p>Career suggestions</p>
+        </div>
+
+        <div class="step">
+            <img src="https://images.unsplash.com/photo-1607746882042-944635dfe10e">
+            <h4>Guide</h4>
+            <p>Future growth direction</p>
+        </div>
+
+    </div>
+
+    <a href="home">← Back to Home</a>
+</div>
+
+</body>
+</html>

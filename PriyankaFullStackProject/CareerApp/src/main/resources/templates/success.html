@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.w3.org/1999/xhtml">
+<head>
+    <meta charset="UTF-8">
+    <title>Registration Success | Skill to Career</title>
+
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Poppins:wght@300;400;500&display=swap');
+
+        /* BODY */
+        body{
+            margin:0;
+            min-height:100vh;
+            font-family:'Poppins',sans-serif;
+            background:
+                linear-gradient(rgba(246,241,244,0.92), rgba(246,241,244,0.95)),
+                url("https://images.unsplash.com/photo-1523240795612-9a054b0db644");
+            background-size:cover;
+            background-position:center;
+            display:flex;
+            flex-direction:column;
+            align-items:center;
+            padding-top:120px;
+        }
+
+        /* HEADER */
+        header{
+            background:#ffffff;
+            padding:25px 80px;
+            display:flex;
+            justify-content:space-between;
+            align-items:center;
+            position:fixed;
+            width:100%;
+            top:0;
+            z-index:1000;
+            box-shadow:0 4px 20px rgba(0,0,0,0.08);
+        }
+
+        header h1{
+            font-family:'Playfair Display',serif;
+            font-size:26px;
+            color:#6d1e2b;
+            letter-spacing:2px;
+        }
+
+        nav a{
+            text-decoration:none;
+            margin-left:40px;
+            color:#6d1e2b;
+            font-weight:500;
+            font-size:14px;
+            position:relative;
+        }
+
+        nav a::after{
+            content:"";
+            position:absolute;
+            height:2px;
+            width:0;
+            left:0;
+            bottom:-5px;
+            background:#6d1e2b;
+            transition:0.3s;
+        }
+
+        nav a:hover::after{
+            width:100%;
+        }
+
+        /* CARD WRAPPER */
+        .success-wrapper{
+            width:700px;
+            background:white;
+            padding:50px 60px;
+            border-radius:35px;
+            box-shadow:0 30px 70px rgba(0,0,0,0.15);
+            animation:fadeUp 0.8s ease;
+            position:relative;
+        }
+
+        .welcome-title{
+            text-align:center;
+            font-family:'Playfair Display',serif;
+            font-size:36px;
+            color:#6d1e2b;
+            margin-bottom:40px;
+        }
+
+        p{
+            background:#faf6f8;
+            padding:16px 22px;
+            border-radius:18px;
+            font-size:15px;
+            color:#333;
+            box-shadow:0 8px 20px rgba(0,0,0,0.08);
+            margin-bottom:14px;
+            display:flex;
+            justify-content:space-between;
+            transition:0.3s ease;
+        }
+
+        p:hover{
+            transform:translateX(6px);
+        }
+
+        p strong{
+            color:#6d1e2b;
+        }
+
+        /* ✅ FIXED BUTTON (Only affects bottom button now) */
+        .success-wrapper a{
+            display:inline-block;
+            margin-top:35px;
+            padding:14px 40px;
+            background:#6d1e2b;
+            color:white;
+            text-decoration:none;
+            border-radius:35px;
+            font-size:15px;
+            letter-spacing:0.5px;
+            box-shadow:0 12px 25px rgba(0,0,0,0.25);
+            transition:0.3s ease;
+        }
+
+        .success-wrapper a:hover{
+            background:#9e3a4c;
+            transform:translateY(-3px);
+        }
+
+        @keyframes fadeUp{
+            from{
+                opacity:0;
+                transform:translateY(40px);
+            }
+            to{
+                opacity:1;
+                transform:translateY(0);
+            }
+        }
+
+        @media(max-width:800px){
+            .success-wrapper{
+                width:90%;
+                padding:40px 30px;
+            }
+
+            p{
+                flex-direction:column;
+                gap:5px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1>Skill to Career</h1>
+    <nav>
+        <a href="about">ABOUT</a>
+        <a href="contact">CONTACT</a>
+    </nav>
+</header>
+
+<div class="success-wrapper">
+
+    <div class="welcome-title">
+        Welcome, <span th:text="${student.name}"></span> 🎉
+    </div>
+
+    <p><strong>Name:</strong> <span th:text="${student.name}"></span></p>
+    <p><strong>Mobile number:</strong> <span th:text="${student.mobile}"></span></p>
+    <p><strong>Email:</strong> <span th:text="${student.email}"></span></p>
+    <p><strong>Qualification:</strong> <span th:text="${student.qualification}"></span></p>
+    <p><strong>Skills:</strong> <span th:text="${student.skills}"></span></p>
+    <p><strong>Interest:</strong> <span th:text="${student.interest}"></span></p>
+    <p><strong>Marks:</strong> <span th:text="${student.marks}"></span></p>
+    <p><strong>Percentage:</strong> <span th:text="${student.percentage}"></span></p>
+
+    <a th:href="@{/stud}">Go to login</a>
+
+</div>
+
+</body>
+</html>

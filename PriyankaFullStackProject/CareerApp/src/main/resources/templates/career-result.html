@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Career Guidance Result | Skill to Career</title>
+
+    <style>
+
+        @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Poppins:wght@300;400;500&display=swap');
+
+        /* BODY */
+        body{
+            margin:0;
+            font-family:'Poppins',sans-serif;
+            background:
+                linear-gradient(rgba(246,241,244,0.92), rgba(246,241,244,0.95)),
+                url("https://images.unsplash.com/photo-1523240795612-9a054b0db644");
+            background-size:cover;
+            background-position:center;
+            min-height:100vh;
+            display:flex;
+            flex-direction:column;
+            align-items:center;
+        }
+
+        /* TOP NAVBAR */
+        .top-navbar{
+            width:100%;
+            background:white;
+            padding:22px 60px;
+            font-family:'Playfair Display',serif;
+            font-size:24px;
+            color:#6d1e2b;
+            letter-spacing:2px;
+            box-shadow:0 4px 20px rgba(0,0,0,0.08);
+            position:fixed;
+            top:0;
+            left:0;
+        }
+
+        /* MAIN CONTAINER */
+        .result-container{
+            margin-top:140px;
+            width:90%;
+            max-width:800px;
+            animation:fadeUp 0.8s ease;
+        }
+
+        /* HEADER SECTION */
+        .result-header{
+            text-align:center;
+            margin-bottom:40px;
+        }
+
+        .result-header h2{
+            font-family:'Playfair Display',serif;
+            color:#6d1e2b;
+            font-size:32px;
+            margin-bottom:10px;
+        }
+
+        .result-header p{
+            color:#444;
+            font-size:15px;
+        }
+
+        /* CAREER CARD */
+        .career-card, .description-card{
+            background:rgba(255,255,255,0.95);
+            padding:30px;
+            border-radius:25px;
+            margin-bottom:25px;
+            box-shadow:0 20px 45px rgba(0,0,0,0.12);
+            backdrop-filter:blur(6px);
+            transition:0.4s ease;
+            animation:fadeUp 1s ease;
+        }
+
+        .career-card:hover,
+        .description-card:hover{
+            transform:translateY(-6px);
+            box-shadow:0 25px 55px rgba(109,30,43,0.25);
+        }
+
+        /* CARD TITLES */
+        .career-card h3,
+        .description-card h3{
+            font-family:'Playfair Display',serif;
+            color:#9e3a4c;
+            margin-bottom:15px;
+        }
+
+        /* TEXT */
+        .career-card p,
+        .description-card p{
+            color:#333;
+            font-size:15px;
+            line-height:1.6;
+        }
+
+        /* BUTTON */
+        .action-buttons{
+            text-align:center;
+            margin-top:30px;
+        }
+
+        .action-buttons a{
+            display:inline-block;
+            padding:14px 40px;
+            border-radius:35px;
+            background:#6d1e2b;
+            color:white;
+            text-decoration:none;
+            font-size:15px;
+            letter-spacing:0.5px;
+            box-shadow:0 15px 35px rgba(109,30,43,0.3);
+            transition:0.3s ease;
+        }
+
+        .action-buttons a:hover{
+            background:#9e3a4c;
+            transform:translateY(-3px);
+        }
+
+        /* ANIMATION */
+        @keyframes fadeUp{
+            from{
+                opacity:0;
+                transform:translateY(40px);
+            }
+            to{
+                opacity:1;
+                transform:translateY(0);
+            }
+        }
+
+        /* MOBILE */
+        @media(max-width:600px){
+            .result-container{
+                width:95%;
+            }
+        }
+
+    </style>
+</head>
+
+<body>
+
+<div class="top-navbar">
+    Skill to Career App
+</div>
+
+<div class="result-container">
+
+    <div class="result-header">
+        <h2>Career Guidance Result 🎯</h2>
+        <p>Hi <b th:text="${student.name}"></b>, based on your profile analysis, here is your recommended career path:</p>
+    </div>
+
+    <div class="career-card">
+        <h3>Recommended Career Field</h3>
+        <p th:text="${student.careerField}"></p>
+    </div>
+
+    <div class="description-card">
+        <h3>Why This Field?</h3>
+        <p th:text="${student.careerDescription}"></p>
+    </div>
+
+    <div class="action-buttons">
+        <a th:href="@{/profile}">Back to Dashboard</a>
+
+    </div>
+
+</div>
+
+</body>
+</html>

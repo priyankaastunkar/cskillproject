@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Skill to Career | Home</title>
+
+    <style>
+
+        /* IMPORT FONT */
+        @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Poppins:wght@300;400;500&display=swap');
+
+        /* ADDED FOR ALIGNMENT FIX */
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+        }
+
+        body{
+            margin:0;
+            font-family:'Poppins',sans-serif;
+            background:#f6f1f4;
+            overflow-x:hidden;
+        }
+
+        /* HEADER */
+        header{
+            background:#ffffff;
+            padding:25px 80px;
+            display:flex;
+            justify-content:space-between;
+            align-items:center;
+            position:fixed;
+            width:100%;
+            top:0;
+            z-index:1000;
+            box-shadow:0 4px 20px rgba(0,0,0,0.08);
+            box-sizing:border-box; /* ADDED FOR ALIGNMENT FIX */
+        }
+
+        header h1{
+            font-family:'Playfair Display',serif;
+            font-size:26px;
+            color:#6d1e2b;
+            letter-spacing:2px;
+        }
+
+        nav a{
+            text-decoration:none;
+            margin-left:40px;
+            color:#6d1e2b;
+            font-weight:500;
+            font-size:14px;
+            position:relative;
+        }
+
+        nav a::after{
+            content:"";
+            position:absolute;
+            height:2px;
+            width:0;
+            left:0;
+            bottom:-5px;
+            background:#6d1e2b;
+            transition:0.3s;
+        }
+
+        nav a:hover::after{
+            width:100%;
+        }
+
+        /* HERO SECTION */
+        .main{
+            margin-top:140px;
+            text-align:center;
+            padding:80px 20px;
+        }
+
+        .main h2{
+            font-family:'Playfair Display',serif;
+            font-size:48px;
+            color:#4b1f28;
+            margin-bottom:20px;
+        }
+
+        .main p{
+            max-width:650px;
+            margin:auto;
+            font-size:16px;
+            color:#555;
+            line-height:1.8;
+            margin-bottom:60px;
+        }
+
+        /* MOVING IMAGE SECTION */
+        .image-slider{
+            display:flex;
+            overflow:hidden;
+            width:100%;
+            margin:50px 0;
+        }
+
+        .image-track{
+            display:flex;
+            animation:scroll 25s linear infinite;
+        }
+
+        .image-track img{
+            width:350px;
+            height:450px;
+            object-fit:cover;
+            margin:0 15px;
+            border-radius:12px;
+            box-shadow:0 20px 40px rgba(0,0,0,0.2);
+        }
+
+        /* ANIMATION */
+        @keyframes scroll{
+            0%{ transform:translateX(0); }
+            100%{ transform:translateX(-50%); }
+        }
+
+        /* ACTION BUTTONS */
+        .actions{
+            margin-top:60px;
+        }
+
+        .actions a{
+            text-decoration:none;
+            padding:18px 50px;
+            margin:0 15px;
+            border-radius:40px;
+            background:#6d1e2b;
+            color:white;
+            font-weight:500;
+            transition:0.3s;
+        }
+
+        .actions a:hover{
+            background:#9e3a4c;
+            transform:translateY(-5px);
+        }
+
+        /* RESPONSIVE */
+        @media(max-width:900px){
+            .image-track img{
+                width:250px;
+                height:320px;
+            }
+
+            .main h2{
+                font-size:34px;
+            }
+
+            .actions a{
+                display:block;
+                margin:15px auto;
+                width:220px;
+            }
+        }
+
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1>Skill to Career</h1>
+    <nav>
+        <a href="about">ABOUT US</a>
+        <a href="contact">CONTACT US</a>
+    </nav>
+</header>
+
+<section class="main">
+    <h2>Turn Your Skills Into a Career</h2>
+    <p>
+        An intelligent platform that helps students discover the best career paths
+        using skills, interests, and academic performance.
+    </p>
+
+    <!-- Moving Images -->
+    <div class="image-slider">
+        <div class="image-track">
+            <img src="https://images.unsplash.com/photo-1521737604893-d14cc237f11d">
+            <img src="https://images.unsplash.com/photo-1503676260728-1c00da094a0b">
+            <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f">
+            <img src="https://images.unsplash.com/photo-1492724441997-5dc865305da7">
+            <!-- Duplicate images for smooth loop -->
+            <img src="https://images.unsplash.com/photo-1521737604893-d14cc237f11d">
+            <img src="https://images.unsplash.com/photo-1503676260728-1c00da094a0b">
+            <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f">
+            <img src="https://images.unsplash.com/photo-1492724441997-5dc865305da7">
+        </div>
+    </div>
+
+    <div class="actions">
+        <a href="register">Student Portal</a>
+        <a href="admin/login">Admin Portal</a>
+    </div>
+</section>
+
+</body>
+</html>

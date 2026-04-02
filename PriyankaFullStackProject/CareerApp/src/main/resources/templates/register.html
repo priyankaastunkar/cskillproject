@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Student Registration | Skill to Career</title>
+
+    <header>
+        <h1>Skill to Career</h1>
+        <nav>
+            <a href="about">ABOUT</a>
+            <a href="contact">CONTACT</a>
+        </nav>
+    </header>
+
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Poppins:wght@300;400;500&display=swap');
+
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+        }
+
+        body{
+            font-family:'Poppins', sans-serif;
+            min-height:100vh;
+            background:
+                linear-gradient(rgba(246,241,244,0.92), rgba(246,241,244,0.95)),
+                url("https://images.unsplash.com/photo-1523240795612-9a054b0db644");
+            background-size:cover;
+            background-position:center;
+            overflow-x:hidden;
+        }
+
+        header{
+            background:#ffffff;
+            padding:25px 80px;
+            display:flex;
+            justify-content:space-between;
+            align-items:center;
+            position:fixed;
+            width:100%;
+            top:0;
+            z-index:1000;
+            box-shadow:0 4px 20px rgba(0,0,0,0.08);
+        }
+
+        header h1{
+            font-family:'Playfair Display',serif;
+            font-size:26px;
+            color:#6d1e2b;
+            letter-spacing:2px;
+        }
+
+        nav a{
+            text-decoration:none;
+            margin-left:40px;
+            color:#6d1e2b;
+            font-weight:500;
+            font-size:14px;
+            position:relative;
+        }
+
+        nav a::after{
+            content:"";
+            position:absolute;
+            height:2px;
+            width:0;
+            left:0;
+            bottom:-5px;
+            background:#6d1e2b;
+            transition:0.3s;
+        }
+
+        nav a:hover::after{
+            width:100%;
+        }
+
+        .wrapper{
+            width:60%;
+            margin:140px auto 80px auto;
+            background:white;
+            padding:55px 65px;
+            border-radius:35px;
+            box-shadow:0 30px 70px rgba(0,0,0,0.15);
+            animation:fadeSlide 0.9s ease;
+            transition:0.4s ease;
+            position:relative;
+        }
+
+        .wrapper:hover{
+            transform:translateY(-6px);
+        }
+
+        .wrapper h2{
+            text-align:center;
+            font-size:34px;
+            font-family:'Playfair Display',serif;
+            color:#6d1e2b;
+            margin-bottom:12px;
+        }
+
+        .wrapper p{
+            text-align:center;
+            color:#555;
+            margin-bottom:50px;
+            font-size:15px;
+        }
+
+        .form-group{
+            display:grid;
+            grid-template-columns:1fr 1fr;
+            gap:35px;
+        }
+
+        .full{
+            grid-column:1 / -1;
+        }
+
+        label{
+            display:block;
+            margin-bottom:8px;
+            font-weight:500;
+            color:#6d1e2b;
+            font-size:14px;
+        }
+
+        input, select{
+            width:100%;
+            padding:15px 18px;
+            border-radius:30px;
+            border:1px solid #ddd;
+            font-size:15px;
+            background:#fafafa;
+            transition:0.3s ease;
+        }
+
+        input:focus, select:focus{
+            outline:none;
+            border-color:#6d1e2b;
+            box-shadow:0 0 0 4px rgba(109,30,43,0.15);
+            background:white;
+        }
+
+        button{
+            margin-top:55px;
+            width:100%;
+            padding:18px;
+            font-size:17px;
+            border:none;
+            border-radius:45px;
+            background:#6d1e2b;
+            color:white;
+            font-weight:500;
+            letter-spacing:0.6px;
+            cursor:pointer;
+            box-shadow:0 15px 35px rgba(0,0,0,0.25);
+            transition:all 0.35s ease;
+        }
+
+        button:hover{
+            background:#9e3a4c;
+            transform:translateY(-4px);
+        }
+
+        @keyframes fadeSlide{
+            from{
+                opacity:0;
+                transform:translateY(50px);
+            }
+            to{
+                opacity:1;
+                transform:translateY(0);
+            }
+        }
+
+        /* ✨ NEW ADDED GIRL AVATAR + ANIMATION */
+
+        .register-girl{
+            position:absolute;
+            top:-60px;
+            right:-40px;
+            text-align:center;
+            animation:floatGirl 3s ease-in-out infinite;
+        }
+
+        .register-girl img{
+            width:130px;
+        }
+
+        .register-badge{
+            background:#6d1e2b;
+            color:white;
+            padding:8px 18px;
+            border-radius:25px;
+            font-size:13px;
+            margin-top:8px;
+            display:inline-block;
+            box-shadow:0 10px 25px rgba(0,0,0,0.2);
+        }
+
+        @keyframes floatGirl{
+            0%{ transform:translateY(0px); }
+            50%{ transform:translateY(-12px); }
+            100%{ transform:translateY(0px); }
+        }
+
+        @media(max-width:1000px){
+            .wrapper{
+                width:85%;
+                padding:45px 35px;
+            }
+            .register-girl{
+                display:none;
+            }
+        }
+
+        @media(max-width:600px){
+            .form-group{
+                grid-template-columns:1fr;
+            }
+            .wrapper h2{
+                font-size:28px;
+            }
+        }
+
+    </style>
+</head>
+
+<body>
+
+<div class="wrapper">
+
+    <!-- ✨ ADDED ANIMATED GIRL -->
+    <div class="register-girl">
+        <img src="https://cdn-icons-png.flaticon.com/512/4140/4140048.png">
+        <div class="register-badge">Register Here ✨</div>
+    </div>
+
+    <h2>Student Registration</h2>
+    <p>Fill in your academic and skill details to receive career guidance</p>
+
+    <form th:action="@{/submit}" method="post" th:object="${student}">
+
+        <div class="form-group">
+
+            <div>
+                <label>Name</label>
+                <input type="text" th:field="*{name}" required>
+            </div>
+
+            <div>
+                <label>Mobile Number</label>
+                <input type="text" th:field="*{mobile}" pattern="[0-9]{10}" placeholder="10-digit number" required>
+            </div>
+
+            <div>
+                <label>Email ID</label>
+                <input type="email" th:field="*{email}" required>
+            </div>
+
+            <div>
+                <label>Qualification</label>
+                <select th:field="*{qualification}" required>
+                    <option value="">Select Qualification</option>
+                    <option value="Under Graduation">Under Graduation</option>
+                    <option value="Post Graduation">Post Graduation</option>
+                    <option value="Diploma">Diploma</option>
+                </select>
+            </div>
+
+            <div class="full">
+                Select Skills:
+                <select name="skill">
+                    <option value="">-- Select Skill --</option>
+                    <option th:each="s : ${skill}"
+                            th:value="${s.skillName}"
+                            th:text="${s.skillName}">
+                    </option>
+                </select>
+                <br><br>
+            </div>
+
+            <div class="full">
+                <label>Interest</label>
+                <input type="text" th:field="*{interest}" placeholder="AI, Data Science, Web Development" required>
+            </div>
+
+            <div>
+                <label>Marks</label>
+                <input type="number" th:field="*{marks}" required>
+            </div>
+
+            <div>
+                <label>Percentage</label>
+                <input type="number" step="0.01" th:field="*{percentage}" required>
+            </div>
+
+        </div>
+
+        <button type="submit">Submit Registration</button>
+
+    </form>
+</div>
+
+</body>
+</html>

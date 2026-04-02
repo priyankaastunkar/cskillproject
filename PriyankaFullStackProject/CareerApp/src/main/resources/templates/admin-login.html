@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Admin Login</title>
+    <header>
+        <h1>Skill to Career</h1>
+
+    </header>
+    <style>
+
+        /* ===== BODY BACKGROUND (Purple + Indigo Theme) ===== */
+        body {
+            margin: 0;
+            height: 100vh;
+            font-family: "Segoe UI", sans-serif;
+            background: linear-gradient(-45deg, #312E81, #4C1D95, #7C3AED, #5B21B6);
+            background-size: 400% 400%;
+            animation: gradientMove 12s ease infinite;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column; /* added to stack heading + form */
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* Animated Gradient */
+        @keyframes gradientMove {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* Floating Background Circles */
+        body::before,
+        body::after {
+            content: "";
+            position: absolute;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.08);
+            animation: float 8s ease-in-out infinite;
+        }
+
+        body::before {
+            width: 300px;
+            height: 300px;
+            top: -80px;
+            left: -80px;
+        }
+
+        body::after {
+            width: 250px;
+            height: 250px;
+            bottom: -70px;
+            right: -70px;
+            animation-delay: 3s;
+        }
+
+        @keyframes float {
+            0%,100% { transform: translateY(0px); }
+            50% { transform: translateY(20px); }
+        }
+
+        /* ===== HEADER ===== */
+        header {
+            position: absolute;
+            top: 0;
+            width: 100%;
+            padding: 18px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            color: white;
+            background: rgba(49,46,129,0.4);
+            backdrop-filter: blur(8px);
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 22px;
+            letter-spacing: 1px;
+        }
+
+        header nav a {
+            color: white;
+            text-decoration: none;
+            margin-left: 20px;
+            font-size: 14px;
+            transition: 0.3s;
+        }
+
+        header nav a:hover {
+            color: #E0E7FF;
+        }
+
+        /* ===== FIXED LOGIN TITLE (ONLY CHANGE HERE) ===== */
+        h2 {
+            position: relative;
+            margin-bottom: 25px;
+            font-size: 36px;
+            color: white;
+            letter-spacing: 1px;
+            text-align: center;
+            animation: fadeSlide 1s ease;
+        }
+
+        @keyframes fadeSlide {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* ===== LOGIN CARD ===== */
+        form {
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(15px);
+            padding: 45px 50px;
+            border-radius: 25px;
+            width: 350px;
+            box-shadow: 0 25px 50px rgba(0,0,0,0.3);
+            animation: fadeScale 0.8s ease;
+            color: white;
+        }
+
+        /* Card Animation */
+        @keyframes fadeScale {
+            from {
+                opacity: 0;
+                transform: scale(0.9);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        /* ===== INPUT FIELDS ===== */
+        input[type="text"],
+        input[type="password"] {
+            width: 100%;
+            padding: 14px 18px;
+            margin-top: 8px;
+            border-radius: 30px;
+            border: none;
+            font-size: 15px;
+            outline: none;
+            transition: 0.3s ease;
+        }
+
+        input:focus {
+            box-shadow: 0 0 0 3px rgba(124,58,237,0.5);
+        }
+
+        /* ===== LOGIN BUTTON ===== */
+        button {
+            width: 100%;
+            margin-top: 25px;
+            padding: 14px;
+            background: linear-gradient(135deg, #7C3AED, #5B21B6);
+            border: none;
+            border-radius: 30px;
+            color: white;
+            font-size: 16px;
+            cursor: pointer;
+            letter-spacing: 0.5px;
+            box-shadow: 0 10px 25px rgba(124,58,237,0.4);
+            transition: 0.3s ease;
+        }
+
+        button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 35px rgba(124,58,237,0.6);
+        }
+
+        /* ===== ERROR MESSAGE ===== */
+        p {
+            margin-top: 15px;
+            text-align: center;
+            font-size: 14px;
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 500px) {
+            form {
+                width: 90%;
+                padding: 35px;
+            }
+
+            h2 {
+                font-size: 28px;
+            }
+        }
+
+    </style>
+</head>
+
+<body>
+
+<h2>Admin Login</h2>
+
+<form th:action="@{/admin/login}" method="post">
+    Username:
+    <input type="text" name="username" required><br><br>
+
+    Password:
+    <input type="password" name="password" required><br><br>
+
+    <button type="submit">Login</button>
+</form>
+
+<p th:text="${error}" style="color:red;"></p>
+
+</body>
+</html>
